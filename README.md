@@ -15,7 +15,7 @@ Personal NixOS configuration: flakes + home-manager + niri (Wayland). NixOS 26.0
     └── home/                  # home-manager (per-user dotfiles) — NOT the /home filesystem path
         ├── default.nix        # entrypoint; imports the subdirs below
         ├── git/
-        ├── kitty/
+        ├── ghostty/
         ├── niri/              # niri keybinds + session config
         ├── neovim/            # installs neovim + toolchain; lazy.nvim config lives here
         ├── rofi/
@@ -89,5 +89,5 @@ Always run from `/etc/nixos` and stage new files before every rebuild:
 - `home/` (repo folder) ≠ `/home` (filesystem). Config goes in `/etc/nixos/home/`, not `/home/`.
 - niri keybinds replace **all** defaults — define every bind you need. VT switching (Ctrl+Alt+F2) is native, not a bind. Recovery if locked out: Ctrl+Alt+F2 → TTY.
 - Use `pkgs.tuigreet`, not `pkgs.greetd.tuigreet` (moved to top-level).
-- Don't put rofi/kitty in `systemPackages` — the home-manager modules install them.
+- Don't put rofi/ghostty in `systemPackages` — the home-manager modules install them.
 - Let lazy.nvim manage plugins (don't use `programs.neovim.plugins`). Commit `lazy-lock.json` when updating plugins.

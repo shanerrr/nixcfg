@@ -3,10 +3,10 @@
 {
   programs.rofi = {
     enable = true;
-    font = "JetBrainsMono Nerd Font 12";
-    terminal = "${pkgs.kitty}/bin/kitty";
     theme = ./theme.rasi;
-    extraConfig = {
+    settings = {
+      font = "JetBrainsMono Nerd Font 12";
+      terminal = "${pkgs.ghostty}/bin/ghostty";
       modi = "drun,run,window";
       show-icons = true;
       drun-display-format = "{name}";

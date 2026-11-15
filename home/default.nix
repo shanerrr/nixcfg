@@ -5,7 +5,7 @@
     ./git
     ./niri
     ./neovim
-    ./kitty
+    ./ghostty
     ./rofi
     ./waybar
     ./zsh
@@ -40,7 +40,7 @@
     cloudflared
     openssl
     pnpm
-    inputs.herdr.packages.${pkgs.system}.default
+    herdr
   ];
 
   # Per-project toolchains via shell.nix + `use nix` in .envrc
@@ -53,6 +53,8 @@
     enable = true;
     gitCredentialHelper.enable = true;
   };
+
+  programs.jq.enable = true;
 
   programs.home-manager.enable = true;
 

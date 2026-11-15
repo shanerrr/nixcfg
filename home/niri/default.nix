@@ -126,8 +126,8 @@
 
       # --- Launch programs ---
       "Mod+T" = {
-        hotkey-overlay.title = "Open a Terminal: kitty";
-        action = spawn "kitty";
+        hotkey-overlay.title = "Open a Terminal: ghostty";
+        action = spawn "ghostty";
       };
       "Mod+Space" = {
         hotkey-overlay.title = "Run an Application: Rofi";
@@ -135,7 +135,7 @@
       };
       "Mod+E" = {
         hotkey-overlay.title = "Run file explorer";
-        action = spawn "kitty" "-e" "spf";
+        action = spawn "ghostty" "-e" "spf";
       };
       "Mod+B" = {
         hotkey-overlay.title = "Open Zen Browser";
