@@ -13,7 +13,10 @@
     enable = true;
     remotePlay.openFirewall = true; 
     dedicatedServer.openFirewall = true; 
-    localNetworkGameTransfers.openFirewall = true; 
+    localNetworkGameTransfers.openFirewall = true;
+
+    # Libraries needed to run the Epic Games Launcher AppImage via steam-run
+    extraPackages = with pkgs; [ libgpg-error e2fsprogs ];
   };
 
   # Graphical login that starts a niri session
