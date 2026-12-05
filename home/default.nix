@@ -4,6 +4,7 @@
   imports = [
     ./git
     ./niri
+    ./rex
     ./neovim
     ./ghostty
     ./rofi

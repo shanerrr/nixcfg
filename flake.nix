@@ -22,6 +22,11 @@
         };
     };
 
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nvim-config = {
       url = "github:shanerrr/nvim";
       flake = false;
