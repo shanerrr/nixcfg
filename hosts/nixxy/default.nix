@@ -80,6 +80,7 @@
     initialPassword = "changeme";               # change with `passwd`
     linger = true; # keep the Rex server and its sessions running after logout
     openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBH+LlFJ0dlC2A7scBa9Z52WYOXeazzpkEulnqxdRxm1 shane@mac"
       "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBLMGsPql8mqIfrDUiEXfdVAhXGreugnYkj6dGjnVyqh6W+3B9Cvu+3diPsrK99NXl3pjeknspUb8pXh0a50FM1Q= rex@iPhone"
     ];
   };
