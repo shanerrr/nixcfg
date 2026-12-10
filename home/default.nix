@@ -28,6 +28,7 @@
     swaybg
     wl-clipboard
     claude-code
+    antigravity-cli
     discord
     bun
     spotify

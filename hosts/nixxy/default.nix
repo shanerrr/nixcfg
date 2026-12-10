@@ -34,7 +34,7 @@
 
   # enable unfree for only certain packages
   nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [ "claude-code" "discord" "discord-unwrapped" "nvidia-x11" "nvidia-settings" "nvidia-persistenced" "nvidia-kernel-modules" "spotify" "steam" "steam-unwrapped" "steam-original" "steam-run"];
+    builtins.elem (lib.getName pkg) [ "claude-code" "antigravity-cli" "discord" "discord-unwrapped" "nvidia-x11" "nvidia-settings" "nvidia-persistenced" "nvidia-kernel-modules" "spotify" "steam" "steam-unwrapped" "steam-original" "steam-run"];
 
   ##### Flakes #####
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -67,6 +67,7 @@
 
   # Private network so the phone can reach SSH from anywhere; sign in once with `sudo tailscale up`.
   services.tailscale.enable = true;
+  virtualisation.docker.enable = true;
 
   time.timeZone = "America/Toronto";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -76,7 +77,7 @@
   users.users.shaner = {
     isNormalUser = true;
     description = "shaner";
-    extraGroups = [ "wheel" "networkmanager" ]; # wheel = sudo
+    extraGroups = [ "wheel" "networkmanager" "docker" ]; # wheel = sudo
     initialPassword = "changeme";               # change with `passwd`
     linger = true; # keep the Rex server and its sessions running after logout
     openssh.authorizedKeys.keys = [

@@ -6,9 +6,6 @@
     hotkey-overlay.skip-at-startup = true;
     prefer-no-csd = true;
 
-    # NVIDIA flickers at 300Hz on DP-1 (vblanks arrive early); wait for each frame to finish before queueing it.
-    debug.wait-for-frame-completion-before-queueing = [];
-
     # Input
     input.keyboard.xkb.layout = "us";
     input.keyboard.xkb.options = "caps:escape";
