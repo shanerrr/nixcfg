@@ -46,6 +46,8 @@
   ##### Networking #####
   networking.hostName = "nixxy";   # must match nixosConfigurations.<name> in flake.nix
   networking.networkmanager.enable = true;
+  ## for dev servers
+  networking.firewall.allowedTCPPorts = [ 4321 ];
 
   ##### SSH (key logins only; used by the Rex iOS app) #####
   services.openssh = {

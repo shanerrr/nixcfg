@@ -37,7 +37,13 @@
     openssl
     pnpm
     herdr
+    chromium
   ];
+
+  home.sessionVariables = {
+    PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
+    PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
+  };
 
   # Per-project toolchains via shell.nix + `use nix` in .envrc
   programs.direnv = {
