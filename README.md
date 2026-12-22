@@ -14,7 +14,7 @@ Personal NixOS configuration: flakes + home-manager + niri (Wayland), tracking `
     │   ├── common.nix         # every host: nix settings + GC, boot, locale, unfree list, user
     │   ├── desktop.nix        # desktop stack: niri, greetd/tuigreet, portals, pipewire, steam
     │   └── nvidia.nix         # open NVIDIA driver
-    ├── pkgs/                  # claude-code + antigravity-cli manifests newer than nixpkgs (update.sh)
+    ├── pkgs/                  # bun, claude-code + antigravity-cli manifests newer than nixpkgs (update.sh)
     └── home/                  # home-manager (per-user dotfiles) — NOT the /home filesystem path
         ├── default.nix        # entrypoint; imports the subdirs below
         ├── git/

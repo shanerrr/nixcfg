@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pull the latest claude-code and antigravity-cli release manifests into this folder.
+# Pull the latest bun, claude-code and antigravity-cli release manifests into this folder.
 # Adapted from nixpkgs' pkgs/by-name/{cl/claude-code,an/antigravity-cli}/update.sh.
 # Usage: pkgs/update.sh && sudo nixos-rebuild switch --flake .#<host>
 set -euo pipefail
@@ -13,6 +13,14 @@ curl -fsSL "$claudeBase/$claudeVersion/manifest.zst.json" -o claude-code.json.tm
 jq -e --arg v "$claudeVersion" '.version == $v' claude-code.json.tmp >/dev/null
 mv claude-code.json.tmp claude-code.json
 echo "claude-code     $claudeVersion"
+
+# bun: GitHub's latest release, same baseline build nixpkgs uses (both hosts are x86_64-linux).
+bunTag=$(curl -fsSL https://api.github.com/repos/oven-sh/bun/releases/latest | jq -er .tag_name)
+bunUrl="https://github.com/oven-sh/bun/releases/download/$bunTag/bun-linux-x64-baseline.zip"
+bunHash=$(nix --extra-experimental-features 'nix-command flakes' store prefetch-file --json "$bunUrl" | jq -er .hash)
+jq -n --arg version "${bunTag#bun-v}" --arg url "$bunUrl" --arg hash "$bunHash" \
+  '{version: $version, url: $url, hash: $hash}' >bun.json
+echo "bun             ${bunTag#bun-v}"
 
 # antigravity-cli: convert Google's manifest into nixpkgs' sources.json shape.
 agyBase=https://storage.googleapis.com/antigravity-public/antigravity-cli

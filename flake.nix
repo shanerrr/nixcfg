@@ -42,6 +42,11 @@
         {
           # Newer than nixpkgs: release manifests vendored in ./pkgs, refresh with pkgs/update.sh
           nixpkgs.overlays = [ (_final: prev: {
+            bun = prev.bun.overrideAttrs (_old:
+              let release = nixpkgs.lib.importJSON ./pkgs/bun.json; in {
+                inherit (release) version;
+                src = prev.fetchurl { inherit (release) url hash; };
+              });
             claude-code = prev.claude-code.override {
               manifest = nixpkgs.lib.importJSON ./pkgs/claude-code.json;
             };
