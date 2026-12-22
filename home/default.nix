@@ -26,6 +26,8 @@
     fastfetch
     lazygit
     swaybg
+    playerctl    # niri media keys
+    superfile    # niri Mod+E
     wl-clipboard
     claude-code
     antigravity-cli
@@ -37,6 +39,7 @@
     openssl
     pnpm
     herdr
+    python3      # herdr's Claude Code hook exits silently without it
     chromium
   ];
 
@@ -57,8 +60,6 @@
   };
 
   programs.jq.enable = true;
-
-  programs.home-manager.enable = true;
 
   # what release you want to pull pkgs from
   home.stateVersion = "26.05";

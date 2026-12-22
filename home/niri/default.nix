@@ -1,4 +1,4 @@
-{ config, pkgs, osConfig, ... }:
+{ config, osConfig, ... }:
 
 {
   ##### niri #####
@@ -135,7 +135,7 @@
       };
       "Mod+E" = {
         hotkey-overlay.title = "Run file explorer";
-        action = spawn "ghostty" "-e" "spf";
+        action = spawn "ghostty" "-e" "superfile";
       };
       "Mod+B" = {
         hotkey-overlay.title = "Open Zen Browser";
@@ -170,20 +170,10 @@
       "XF86AudioPrev" = { allow-when-locked = true; action = spawn-sh "playerctl previous"; };
       "XF86AudioNext" = { allow-when-locked = true; action = spawn-sh "playerctl next"; };
 
-      # --- Brightness (brightnessctl) ---
-      "XF86MonBrightnessUp" = {
-        allow-when-locked = true;
-        action = spawn "brightnessctl" "--class=backlight" "set" "+10%";
-      };
-      "XF86MonBrightnessDown" = {
-        allow-when-locked = true;
-        action = spawn "brightnessctl" "--class=backlight" "set" "10%-";
-      };
-
       # --- Overview ---
       "Mod+O" = { repeat = false; action = toggle-overview; };
 
-      # --- Close window (you mapped this to W) ---
+      # --- Close window ---
       "Mod+W" = { repeat = false; action = close-window; };
 
       # --- Focus windows / columns ---

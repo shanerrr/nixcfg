@@ -15,11 +15,11 @@
     };
 
     zen-browser = {
-        url = "github:0xc000022070/zen-browser-flake";
-        inputs = {
-            nixpkgs.follows = "nixpkgs";
-            home-manager.follows = "home-manager";
-        };
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
     };
 
     rex = {
@@ -33,12 +33,23 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, niri, ... }:
+  outputs = inputs@{ nixpkgs, home-manager, niri, ... }:
   let
     mkHost = hostPath: nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
         hostPath
+        {
+          # Newer than nixpkgs: release manifests vendored in ./pkgs, refresh with pkgs/update.sh
+          nixpkgs.overlays = [ (_final: prev: {
+            claude-code = prev.claude-code.override {
+              manifest = nixpkgs.lib.importJSON ./pkgs/claude-code.json;
+            };
+            antigravity-cli = prev.antigravity-cli.overrideAttrs (old: {
+              passthru = old.passthru // { sources = nixpkgs.lib.importJSON ./pkgs/antigravity-cli.json; };
+            });
+          }) ];
+        }
         niri.nixosModules.niri
         home-manager.nixosModules.home-manager
         {

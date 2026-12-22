@@ -4,15 +4,15 @@
   ##### niri (configured via niri-flake) #####
   programs.niri.enable = true;
   programs.niri.package = pkgs.niri;
-  niri-flake.cache.enable = true;
+  niri-flake.cache.enable = false; # niri comes from nixpkgs, so its cache is never hit
 
   programs.nix-ld.enable = true;
 
   # Steam
   programs.steam = {
     enable = true;
-    remotePlay.openFirewall = true; 
-    dedicatedServer.openFirewall = true; 
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
 
     # Libraries needed to run the Epic Games Launcher AppImage via steam-run
@@ -22,6 +22,7 @@
   # Graphical login that starts a niri session
   services.greetd = {
     enable = true;
+    useTextGreeter = true; # keep boot logs off the greeter
     settings.default_session = {
       command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session";
       user = "greeter";
@@ -29,8 +30,7 @@
   };
 
   ##### Wayland essentials #####
-  security.polkit.enable = true;
-  services.gnome.gnome-keyring.enable = true;
+  # polkit, its agent and gnome-keyring are enabled by niri-flake
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
@@ -44,6 +44,7 @@
   };
 
   ##### Audio #####
+  security.rtkit.enable = true; # realtime scheduling for PipeWire
   services.pipewire = {
     enable = true;
     alsa.enable = true;
